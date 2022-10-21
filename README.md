@@ -1,6 +1,6 @@
 # PTC3567 Dota2
 
-
+This is a Data Science Project for a college class.
 
 ## Getting started
 
