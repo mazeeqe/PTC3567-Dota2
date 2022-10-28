@@ -2,15 +2,14 @@ from functools import wraps
 from requests import get
 from json import dump
 from time import sleep, time, strftime
-from os.path import join, exists
-from os import makedirs
+from os.path import join
 from typing import Callable
 from threading import Timer
 
 
 def timed_function(func: Callable) -> Callable:
     """
-    Decorator to count the time that a function takes to run
+    Decorator to count the time a function takes to run
     """
     @wraps(func)
     def wrap(*args, **kwargs):
@@ -38,10 +37,6 @@ def save_match(match, output_path):
     Will save the json file into the directory
     """
     global matches_number
-    if "match_id" not in match.keys():
-        print(match)
-        print(type(match))
-        return
     match_id = match["match_id"]
 
     with open(join(output_path, f"Match_{match_id}.json"), "w") as outfile:
@@ -83,14 +78,14 @@ def get_parsed_list(json_file, output_path):
 
     start_time = time()
     for i, match_id in enumerate(matches):
-        sleep(2)
         match = get_match(str(match_id))
         save_match(match, output_path)
-        # Sleep times to not exceed requests number
-        if i == 30:
-            sleep(max((50 - (time() - start_time)), 0))
-        if i == 65:
-            sleep(max((100 - (time() - start_time)), 0))
+        if i == 50:
+            while time() - start_time < 60:
+                sleep(2)
+
+
+    print("All Matches Saved")
 
 
 @timed_function
@@ -110,13 +105,10 @@ def get_cycle(parsed_path, output_path):
 
 class RepeatTimer(Timer):
     """
-    Class to run a function every 'self.interval'
+    Class to run a function
     """
     def run(self) -> None:
-        global matches_number
-        self.function(*self.args, **self.kwargs)
         while not self.finished.wait(self.interval):
-            print(matches_number)
             self.function(*self.args, **self.kwargs)
 
 
@@ -125,14 +117,12 @@ if __name__ == '__main__':
     parsed_path = "ParsedMatches"
     output_path = "MatchData"
 
-    if not exists(parsed_path):
-        makedirs(parsed_path)
-    if not exists(output_path):
-        makedirs(output_path)
-
-    timer = RepeatTimer(150, get_cycle, [parsed_path, output_path])
+    timer = RepeatTimer(120, get_cycle, [parsed_path, output_path])
     timer.start()
+    get_cycle(parsed_path, output_path)
     while matches_number < 45000:
-        sleep(150)
+        print(matches_number)
+        sleep(120)
+    print(matches_number)
     timer.cancel()
 
