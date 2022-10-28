@@ -1,104 +1,128 @@
-import requests
-import json
-import pandas as pd
-import time
+from functools import wraps
+from requests import get
+from json import dump
+from time import sleep, time, strftime
+from os.path import join
+from typing import Callable
+from threading import Timer
 
-def GetMatch(match_id):
-    '''
+
+def timed_function(func: Callable) -> Callable:
+    """
+    Decorator to count the time a function takes to run
+    """
+    @wraps(func)
+    def wrap(*args, **kwargs):
+        ts = time()
+        result = func(*args, **kwargs)
+        te = time()
+        print(f'func:{func.__name__} args:[{args}, {kwargs}] took: {te - ts} sec')
+        return result
+    return wrap
+
+
+def get_match(match_id):
+    """
     This function will get the match data from the string
     and return a json file
-    '''
-    url = "https://api.opendota.com/api/matches/" 
-    data = requests.get(url + match_id)
-    
-    return data.json()
-    
-def SaveMatch(match,OutputPath):
-    '''
-    Will save the json file into the diretory
-    It is expetect to the diretory have the bar included
-    
-    Correct: MyFolder/
-    Incorrect: MyFolder
-    '''
-    match_id = match["match_id"]
-    
-    with open(f"{OutputPath}Match_{match_id}.json", "w") as outfile:
-        json.dump(match, outfile)
-        print(f"Match {match_id} Saved")
-        
-    return
+    """
+    url = "https://api.opendota.com/api/matches/"
+    data = get(join(url, match_id))
 
-def ParsedMatches(ParsedPath):
-    '''
+    return data.json()
+
+
+def save_match(match, output_path):
+    """
+    Will save the json file into the directory
+    """
+    global matches_number
+    match_id = match["match_id"]
+
+    with open(join(output_path, f"Match_{match_id}.json"), "w") as outfile:
+        matches_number += 1
+        dump(match, outfile)
+        print(f"{matches_number:05} - Match {match_id} Saved")
+
+
+def get_list_parsed_matches(parsed_path: str):
+    """
     Will get random samples of parsed matches,
     parsed matches has all data fields filled.
-    
+
     ParsedPath -> Output FOLDER Path
-    '''
-    #Start by requesting the data
+    """
+    # Start by requesting the data
     url = "https://api.opendota.com/api/parsedMatches"
-    data = requests.get(url)
+    data = get(url)
     parsed_matches = data.json()
-    
-    #Let's organize the data based on time of request   
 
-    now = int(time.time())
-    
-    with open(f"{ParsedPath}ParsedList_{now}.json","w") as outfile:
-        json.dump(parsed_matches,outfile)
+    # Let's organize the data based on time of request
+
+    with open(join(parsed_path, f"ParsedList_{strftime('%m.%d.%Y_%H.%M.%S')}.json"), "w") as outfile:
+        dump(parsed_matches, outfile)
         print("Parsed List Saved")
-    
-    return now
 
-def GetParsedList(InputPath,OutputPath):
-    '''
+    return parsed_matches
+
+
+def get_parsed_list(json_file, output_path):
+    """
     Gets the match data from a list of match id from json file
-    
+
     InputPath -> Input FILE Path
     OutputPath -> Output FOLDER Path
-    '''
-    
-    #Start by loading the json
-    with open(InputPath) as file:
-        json_file = json.load(file)
-        print("Json Read")
-    
-    #The json needs to be turned into a list
-    match_list = list(json_file)
-    #Every item in the list is dictionary, we only need the match id
-    matches = [match_id['match_id'] for match_id in match_list]
-    
-    count = 1
-    for match_id in matches:
-        match = GetMatch(str(match_id))
-        SaveMatch(match,OutputPath)
-        
-        time.sleep(1.2) #API has a limit of 60 calls per minute
-        print(count,"%")
-        count += 1
-        
-    print("All Matches Saved")
-    
-    return
+    """
+    # Every item in the list is dictionary, we only need the match id
+    matches = map(lambda v: v['match_id'], json_file)
 
-def GetCycle(ParsedPath,OutputPath):
-    '''
-    Runs a single cycle of data colecting,
+    start_time = time()
+    for i, match_id in enumerate(matches):
+        match = get_match(str(match_id))
+        save_match(match, output_path)
+        if i == 50:
+            while time() - start_time < 60:
+                sleep(2)
+
+
+    print("All Matches Saved")
+
+
+@timed_function
+def get_cycle(parsed_path, output_path):
+    """
+    Runs a single cycle of data collecting,
     Parsed Matches json -> 100 Individual matches json
-    
+
     ParsedPath -> Input FOLDER Path
     OutputPath -> Output FOLDER Path
-    '''
-    #We will measure the time taken
-    start = time.time()
-    #Start by geting 100 match id samples
-    time_collected = ParsedMatches(ParsedPath)
-    
-    InputPath = f"{ParsedPath}ParsedList_{time_collected}.json"
-    GetParsedList(InputPath,OutputPath)
-    
-    end = time.time()
-    print(f"Cycle Sucessfull - Time Taken: {end-start} s")
-    
-    return
+    """
+    # Start by getting 100 match id samples
+    json_file = get_list_parsed_matches(parsed_path)
+
+    get_parsed_list(json_file, output_path)
+
+
+class RepeatTimer(Timer):
+    """
+    Class to run a function
+    """
+    def run(self) -> None:
+        while not self.finished.wait(self.interval):
+            self.function(*self.args, **self.kwargs)
+
+
+if __name__ == '__main__':
+    matches_number = 0
+    parsed_path = "ParsedMatches"
+    output_path = "MatchData"
+
+    timer = RepeatTimer(120, get_cycle, [parsed_path, output_path])
+    timer.start()
+    get_cycle(parsed_path, output_path)
+    while matches_number < 45000:
+        print(matches_number)
+        sleep(120)
+    print(matches_number)
+    timer.cancel()
+
