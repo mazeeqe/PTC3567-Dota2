@@ -78,6 +78,7 @@ def get_parsed_list(json_file, output_path):
 
     start_time = time()
     for i, match_id in enumerate(matches):
+        sleep(2)
         match = get_match(str(match_id))
         save_match(match, output_path)
         if i == 50:
