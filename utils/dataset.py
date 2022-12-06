@@ -3,7 +3,7 @@ from sys import path
 from os.path import dirname, realpath, join
 from typing import Iterable
 
-# region to get and append the parent directory path
+# region to get and append the parent_path directory path
 current = dirname(realpath(__file__))
 parent = dirname(current)
 path.append(parent)

@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from math import sqrt
 from requests import get
-from typing import Dict
+from typing import Dict, Optional, Iterable
 
 
 def get_heroes_name(url: str = "https://api.opendota.com/api/heroes") -> Dict[int, str]:
@@ -97,29 +97,43 @@ binary_classifier_metrics_names = ['accuracy', 'prevalence', 'balanced accuracy'
                                    'threat score', 'critical success index', 'confusion matrix']
 
 
-def create_match() -> np.ndarray:
+def create_match(heroes: Optional[Dict[str, Iterable[str]]] = None) -> np.ndarray:
+    """
+    Creates an input array with the name of the heroes
+
+    :param heroes: dictionary containing the name of the team as keys and the hero names as values
+    :return: array in the input shape for the classifiers
+    """
     names = [*heroes_names.values()]
+    if heroes is None:
+        radiant, dire = [], []
+
+        print('Criando uma partida')
+        for i in range(5):
+            while True:
+                name = input(f'\t{i + 1}º herói do time Radiant: ').title()
+                if name in names and name not in radiant:
+                    radiant.append(name)
+                    break
+                else:
+                    print(f'\t\tEsse herói ({name}) não existe ou já foi escolhido')
+
+        print()
+        for i in range(5):
+            while True:
+                name = input(f'\t{i + 1}º herói do time Dire: ').title()
+                if name in names and name not in dire and name not in radiant:
+                    dire.append(name)
+                    break
+                else:
+                    print(f'\t\tEsse herói ({name}) não existe ou já foi escolhido')
+
+        heroes = {'Radiant': radiant, 'Dire': dire}
+
     df = pd.DataFrame({hero: [0] for hero in names})
-    print('Criando uma partida')
-    radiant, dire = [], []
-    for i in range(5):
-        while True:
-            name = input(f'\t{i + 1}º herói do time Radiant: ').title()
-            if name in names and name not in radiant:
-                radiant.append(name)
-                break
-            else:
-                print(f'\t\tEsse herói ({name}) não existe ou já tem no time')
-        df[name].iloc[0] = 1
-    print()
-    for i in range(5):
-        while True:
-            name = input(f'\t{i + 1}º herói do time Dire: ').title()
-            if name in names and name not in dire:
-                dire.append(name)
-                break
-            else:
-                print(f'\t\tEsse herói ({name}) não existe ou já tem no time')
-        df[name].iloc[0] = -1
+    for radiant_hero in heroes['Radiant']:
+        df[radiant_hero].iloc[0] += 1
+    for dire_hero in heroes['Dire']:
+        df[dire_hero].iloc[0] -= 1
 
     return df.values
