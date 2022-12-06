@@ -1,10 +1,10 @@
 from datetime import datetime
 from json import load
 from os.path import join
-from requests import get
 from typing import Dict, Tuple, List, Any, Union
 import pandas as pd
 import os
+from utils.utils import heroes_names
 
 default_keys = ('match_id', 'radiant_win', 'duration', 'start_time', 'region', 'picks_bans',
                 'radiant_gold_adv', 'radiant_xp_adv', 'dire_score', 'radiant_score')
@@ -24,22 +24,11 @@ def get_teams(pick_ban: List[Dict[str, Union[bool, int]]]) -> Dict[str, int]:
     # dire_banned = [row['hero_id'] for row in pick_ban if not row['is_pick'] and row['team'] == 1]
 
     heroes = {hero: [0] for hero in heroes_names.values()}
-    for radiant_hero, dire_hero in zip(radiant, dire):
+    for radiant_hero, dire_hero in zip(radiant[-5:], dire[-5:]):
         heroes[heroes_names[radiant_hero]][0] += 1
         heroes[heroes_names[dire_hero]][0] -= 1
 
     return heroes
-
-
-def get_heroes_name(url: str = "https://api.opendota.com/api/heroes") -> Dict[int, str]:
-    """
-    Get hero name and id from url
-    :param url: address for the heroes json
-    :return: dictionary with hero id as keys and hero name as values
-    """
-    data = get(url)
-    df = pd.DataFrame(data=data.json())
-    return {row['id']: row['localized_name'] for _, row in df.iterrows()}
 
 
 def get_match_data(match: Dict[str, Any], keys: Tuple[str]) -> Dict[str, str]:
@@ -143,8 +132,6 @@ def is_match_valid(match_dict: Dict[str, Any], keys: Tuple[str] = default_keys) 
         team_dire, team_radiante = False, False
     return players_finished and valid_game_mode and has_all_keys and team_dire >= 5 and team_radiante >= 5
 
-
-heroes_names = get_heroes_name()
 
 if __name__ == '__main__':
 
