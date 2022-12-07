@@ -1,11 +1,11 @@
-from os.path import dirname, realpath, join
+from os.path import dirname, realpath
 from sys import path
 from argparse import ArgumentParser
-from typing import Iterable, Optional
+from typing import Iterable, Optional, Union
 from sklearn.ensemble import RandomForestClassifier
-from pickle import load
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
 import numpy as np
-
 
 # region to get and append the parent directory path
 current_path = dirname(realpath(__file__))
@@ -13,23 +13,10 @@ parent_path = dirname(current_path)
 path.append(parent_path)
 # endregion
 
-from utils.utils import create_match, heroes_names
+from utils.utils import create_match, heroes_names, load_classifier
 
 
-def load_classifier(save_name: str) -> RandomForestClassifier:
-    """
-    Load the saved classifier
-
-    :param save_name: classifier archive name
-    :return: classifier object
-    """
-    with open(join(current_path, save_name), 'rb') as file:
-        clf = load(file)
-
-    return clf
-
-
-def prediction(clf: RandomForestClassifier, match: np.ndarray) -> None:
+def prediction(clf: Union[RandomForestClassifier, KNeighborsClassifier, SVC], match: np.ndarray) -> None:
     """
     Predict the winning team
     :param clf: classifier

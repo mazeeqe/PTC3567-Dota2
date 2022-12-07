@@ -1,8 +1,17 @@
+from os.path import join
+from pickle import load
+
 import pandas as pd
 import numpy as np
 from math import sqrt
 from requests import get
-from typing import Dict, Optional, Iterable
+from typing import Dict, Optional, Iterable, Union
+
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+
+from utils.classify import current_path
 
 
 def get_heroes_name(url: str = "https://api.opendota.com/api/heroes") -> Dict[int, str]:
@@ -137,3 +146,16 @@ def create_match(heroes: Optional[Dict[str, Iterable[str]]] = None) -> np.ndarra
         df[dire_hero].iloc[0] -= 1
 
     return df.values
+
+
+def load_classifier(save_name: str) -> Union[RandomForestClassifier, KNeighborsClassifier, SVC]:
+    """
+    Load the saved classifier
+
+    :param save_name: classifier archive name
+    :return: classifier object
+    """
+    with open(join(current_path, save_name), 'rb') as file:
+        clf = load(file)
+
+    return clf
