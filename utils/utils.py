@@ -1,4 +1,5 @@
-from os.path import join
+from os.path import join, dirname, realpath
+from sys import path
 from pickle import load
 
 import pandas as pd
@@ -11,7 +12,12 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
 
-from utils.classify import current_path
+# region to get and append the parent directory path
+current_path = dirname(realpath(__file__))
+parent_path = dirname(current_path)
+path.append(parent_path)
+# endregion
+
 
 
 def get_heroes_name(url: str = "https://api.opendota.com/api/heroes") -> Dict[int, str]:
@@ -84,11 +90,11 @@ def binary_classifier_metrics(tn: int, fp: int, fn: int, tp: int) -> Dict[str, s
     metrics['critical success index'] = f'\tCritical Success Index: {tp / (tp + fn + fp):.3%}'
     metrics['confusion matrix'] = f'''
                               ┌────────────────────┬────────────────────┐
-                              │ Predicted Positive │ Predicted Negative │
+                              │ Predicted Radiant  │   Predicted Dire   │
             ┌─────────────────┼────────────────────┼────────────────────┤
-            │ Actual Positive │ {tp:^18_} │ {fn:^18_} │
+            │   Radiant Won   │ {tp:^18_} │ {fn:^18_} │
             ├─────────────────┼────────────────────┼────────────────────┤
-            │ Actual Negative │ {fp:^18_} │ {tn:^18_} │
+            │     Dire Won    │ {fp:^18_} │ {tn:^18_} │
             └─────────────────┴────────────────────┴────────────────────┘
     '''.replace('_', ' ')
 

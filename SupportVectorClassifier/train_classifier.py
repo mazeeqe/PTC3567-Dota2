@@ -90,9 +90,7 @@ def main(csv_data_path: str = parent_path,
     :param csv_data_path: path to the csv file
     :param csv_data_name: name of the csv file
     :param test_size: proportion of the dataset to include in the test split
-    :param random_state: controls the shuffling applied to the data before applying the split, the randomness
-                         of the bootstrapping of the samples used when building trees, and the sampling of the
-                         features to consider when looking for the best split at each node
+    :param random_state: controls the shuffling applied to the data before applying the split
     :param kernel: specifies the kernel type to be used in the algorithm
     :param save_model_name: the archive name that saves the model
     :param metrics: name of the metrics wanted
