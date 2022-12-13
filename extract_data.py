@@ -74,17 +74,14 @@ def read_file(folderPath: str, fileName: str) -> Dict:
     return file
 
 
-def create_dataframe(folder_path: str, output_path: str = "", keys: Tuple = default_keys,
-                     save: bool = True) -> pd.DataFrame:
+def save_dataframe(folder_path: str, output_path: str = "", keys: Tuple = default_keys) -> None:
     """
     Transforms the files in MatchData a dataframe and saves it into a csv
     Default output_path is the script folder
 
-    :param folder_path:
-    :param output_path:
-    :param keys:
-    :param save:
-    :return: dataFrame
+    :param folder_path: path where the JSON matches are
+    :param output_path: where the csv will be saved
+    :param keys: name of the wanted attributes
     """
     df = pd.DataFrame(columns=keys + tuple(heroes_names.values()))
     count = 0
@@ -104,12 +101,10 @@ def create_dataframe(folder_path: str, output_path: str = "", keys: Tuple = defa
 
     print(f'{df.shape[0]} out of {count} ({df.shape[0]/count:.2%}) are Valid Files')
 
-    if save:
-        df.to_csv(f'{output_path}Dota2MatchesData.csv')
-        print(f'Saved CSV data into:\n{join(output_path,"Dota2MatchesData.csv")}')
+    df.to_csv(f'{output_path}Dota2MatchesData.csv')
+    print(f'Saved CSV data into:\n{join(output_path,"Dota2MatchesData.csv")}')
 
     print('Finished')
-    return df
 
 
 def is_match_valid(match_dict: Dict[str, Any], keys: Tuple[str] = default_keys) -> bool:
@@ -138,4 +133,4 @@ if __name__ == '__main__':
     ParsedPath = "ParsedMatches"
     matches_path = "MatchData"
 
-    create_dataframe(matches_path)
+    save_dataframe(matches_path)
