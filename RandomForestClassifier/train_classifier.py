@@ -135,10 +135,9 @@ if __name__ == '__main__':
                         default=['confusion matrix', 'accuracy'],
                         help='name of the metrics wanted')
     parser.add_argument('--drop_columns', type=str, nargs='*',
-                        choices=('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
-                                 'dire_score', 'radiant_score'),
-                        default=('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
-                                 'dire_score', 'radiant_score'),
+                        choices=['duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
+                                 'dire_score', 'radiant_score'],
+                        default=('duration', 'start_time', 'region'),
                         help='name of the unwanted columns')
     args = parser.parse_args()
 

@@ -105,7 +105,7 @@ def main(csv_data_path: str = parent_path,
 
 
 if __name__ == '__main__':
-    parser = ArgumentParser(prog='Random Forest Classifier for DOTA 2 ')
+    parser = ArgumentParser(prog='Support Vector Classifier for DOTA 2 ')
     parser.add_argument('--csv_data_path', type=str, default=parent_path,
                         help='path to the csv file')
     parser.add_argument('--csv_data_name', type=str, default='Dota2MatchesData.csv',
@@ -124,10 +124,9 @@ if __name__ == '__main__':
                         default=['confusion matrix', 'accuracy'],
                         help='name of the metrics wanted')
     parser.add_argument('--drop_columns', type=str, nargs='*',
-                        choices=('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
-                                 'dire_score', 'radiant_score'),
-                        default=('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
-                                 'dire_score', 'radiant_score'),
+                        choices=['duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
+                                 'dire_score', 'radiant_score'],
+                        default=('duration', 'start_time', 'region'),
                         help='name of the unwanted columns')
     args = parser.parse_args()
 

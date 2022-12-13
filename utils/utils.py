@@ -19,7 +19,6 @@ path.append(parent_path)
 # endregion
 
 
-
 def get_heroes_name(url: str = "https://api.opendota.com/api/heroes") -> Dict[int, str]:
     """
     Get hero name and id from url
