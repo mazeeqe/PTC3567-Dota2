@@ -81,6 +81,7 @@ def main(csv_data_path: str = parent_path,
          csv_data_name: str = 'Dota2MatchesData.csv',
          test_size: float = 0.3,
          random_state: int = None,
+         heroes: bool = True,
          number_of_trees: int = 100,
          max_tree_depth: int = None,
          save_model_name: str = None,
@@ -96,13 +97,14 @@ def main(csv_data_path: str = parent_path,
     :param random_state: controls the shuffling applied to the data before applying the split, the randomness
                          of the bootstrapping of the samples used when building trees, and the sampling of the
                          features to consider when looking for the best split at each node
+    :param heroes: true to include heroes in the dataset
     :param number_of_trees: the number of trees in the forest
     :param max_tree_depth: the maximum depth of the tree
     :param save_model_name: the archive name that saves the model
     :param metrics: name of the metrics wanted
     :param drop_columns: name of the unwanted columns
     """
-    df = load_csv_dataset(csv_data_path, csv_data_name, drop_columns)
+    df = load_csv_dataset(csv_data_path, csv_data_name, drop_columns, heroes)
     x_train, x_test, y_train, y_test = split_dataset(df, test_size, random_state)
     clf = train(x_train, y_train, number_of_trees, max_tree_depth,
                 random_state, save_model_name)
@@ -110,19 +112,34 @@ def main(csv_data_path: str = parent_path,
 
 
 if __name__ == '__main__':
-    parser = ArgumentParser(prog='Random Forest Classifier for DOTA 2 ')
-    parser.add_argument('--csv_data_path', type=str, default=parent_path)
-    parser.add_argument('--csv_data_name', type=str, default='Dota2MatchesData.csv')
-    parser.add_argument('--test_size', type=float, default=0.3)
-    parser.add_argument('--random_state', type=int)
-    parser.add_argument('--number_of_trees', type=int, default=100)
-    parser.add_argument('--max_tree_depth', type=int)
-    parser.add_argument('--save_model_name', type=str)
+    parser = ArgumentParser(prog='Random Forest Classifier for DOTA 2')
+    parser.add_argument('--csv_data_path', type=str, default=parent_path,
+                        help='path to the csv file')
+    parser.add_argument('--csv_data_name', type=str, default='Dota2MatchesData.csv',
+                        help='name of the csv file')
+    parser.add_argument('--test_size', type=float, default=0.3,
+                        help='proportion of the dataset to include in the test split')
+    parser.add_argument('--random_state', type=int,
+                        help='controls the shuffling applied to the data before applying the split, the randomness of'
+                             ' the bootstrapping of the samples used when building trees, and the sampling of the'
+                             ' features to consider when looking for the best split at each node')
+    parser.add_argument('--heroes', type=bool, default=True,
+                        help='true to include heroes in the dataset')
+    parser.add_argument('--number_of_trees', type=int, default=100,
+                        help='the number of trees in the forest')
+    parser.add_argument('--max_tree_depth', type=int,
+                        help='the maximum depth of the tree')
+    parser.add_argument('--save_model_name', type=str,
+                        help='the archive name that saves the model if you want it to be saved')
     parser.add_argument('--metrics', type=str, nargs='*', choices=binary_classifier_metrics_names,
-                        default=['confusion matrix', 'accuracy'])
+                        default=['confusion matrix', 'accuracy'],
+                        help='name of the metrics wanted')
     parser.add_argument('--drop_columns', type=str, nargs='*',
+                        choices=('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
+                                 'dire_score', 'radiant_score'),
                         default=('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
-                                 'dire_score', 'radiant_score'))
+                                 'dire_score', 'radiant_score'),
+                        help='name of the unwanted columns')
     args = parser.parse_args()
 
     main(**vars(args))

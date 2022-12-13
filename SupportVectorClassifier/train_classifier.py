@@ -79,6 +79,7 @@ def main(csv_data_path: str = parent_path,
          csv_data_name: str = 'Dota2MatchesData.csv',
          test_size: float = 0.3,
          random_state: int = None,
+         heroes: bool = True,
          kernel: str = 'rbf',
          save_model_name: str = None,
          metrics: Iterable[str] = ('confusion matrix', 'accuracy'),
@@ -91,12 +92,13 @@ def main(csv_data_path: str = parent_path,
     :param csv_data_name: name of the csv file
     :param test_size: proportion of the dataset to include in the test split
     :param random_state: controls the shuffling applied to the data before applying the split
+    :param heroes: true to include heroes in the dataset
     :param kernel: specifies the kernel type to be used in the algorithm
     :param save_model_name: the archive name that saves the model
     :param metrics: name of the metrics wanted
     :param drop_columns: name of the unwanted columns
     """
-    df = load_csv_dataset(csv_data_path, csv_data_name, drop_columns)
+    df = load_csv_dataset(csv_data_path, csv_data_name, drop_columns, heroes)
     x_train, x_test, y_train, y_test = split_dataset(df, test_size, random_state)
     clf = train(x_train, y_train, kernel, random_state, save_model_name)
     measure_metrics(clf, x_test, y_test, metrics)
@@ -104,17 +106,29 @@ def main(csv_data_path: str = parent_path,
 
 if __name__ == '__main__':
     parser = ArgumentParser(prog='Random Forest Classifier for DOTA 2 ')
-    parser.add_argument('--csv_data_path', type=str, default=parent_path)
-    parser.add_argument('--csv_data_name', type=str, default='Dota2MatchesData.csv')
-    parser.add_argument('--test_size', type=float, default=0.3)
-    parser.add_argument('--random_state', type=int)
-    parser.add_argument('--kernel', type=str, choices=('linear', 'poly', 'rbf', 'sigmoid'), default='rbf')
-    parser.add_argument('--save_model_name', type=str)
+    parser.add_argument('--csv_data_path', type=str, default=parent_path,
+                        help='path to the csv file')
+    parser.add_argument('--csv_data_name', type=str, default='Dota2MatchesData.csv',
+                        help='name of the csv file')
+    parser.add_argument('--test_size', type=float, default=0.3,
+                        help='proportion of the dataset to include in the test split')
+    parser.add_argument('--random_state', type=int,
+                        help='controls the shuffling applied to the data before applying the split')
+    parser.add_argument('--heroes', type=bool, default=True,
+                        help='true to include heroes in the dataset')
+    parser.add_argument('--kernel', type=str, choices=('linear', 'poly', 'rbf', 'sigmoid'), default='rbf',
+                        help='specifies the kernel type to be used in the algorithm')
+    parser.add_argument('--save_model_name', type=str,
+                        help='the archive name that saves the model if you want it to be saved')
     parser.add_argument('--metrics', type=str, nargs='*', choices=binary_classifier_metrics_names,
-                        default=['confusion matrix', 'accuracy'])
+                        default=['confusion matrix', 'accuracy'],
+                        help='name of the metrics wanted')
     parser.add_argument('--drop_columns', type=str, nargs='*',
+                        choices=('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
+                                 'dire_score', 'radiant_score'),
                         default=('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
-                                 'dire_score', 'radiant_score'))
+                                 'dire_score', 'radiant_score'),
+                        help='name of the unwanted columns')
     args = parser.parse_args()
 
     main(**vars(args))
