@@ -1,92 +1,170 @@
-# PTC3567 Dota2
+# Predição do Resultado de Partidas de DOTA 2
+___
 
-This is a Data Science Project for a college class.
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/mazeeqe/ptc3567-dota2.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://gitlab.com/mazeeqe/ptc3567-dota2/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
+This is a Data Science Project for a college class (<a href="https://uspdigital.usp.br/jupiterweb/obterDisciplina?nomdis=&sgldis=PTC3567">PTC3567 - Ciência dos Dados em Automação e Engenharia</a>).
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Setting Up
+This project uses <a href="https://www.python.org/">Python 3</a>.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
+If you have already installed it in your machine, you can create a virtual environment and install the used packages:
+```shell
+python -m venv venv
+venv/scripts/activate
+pip install -r requirements.txt
+```
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Getting Matches Data
+```shell
+python match_data.py
+```
+It will create 'ParsedMatches' and 'MatchData' folders, and start to download the matches data every 2.5 minutes. 
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Pre-Processing the Data
+```shell
+python extract_data.py
+```
+Creates the 'Dota2MatchesData.csv' from the data in 'MatchData'
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### K-Nearest Neighbor Classifier
+```shell
+python .\KNearestNeighborsClassifier\train_classifier.py
+```
+<div style="margin: 20px 5%;">
+options:
+  <div style="margin: 10px 5%;">
+  <p>-h, --help</p>
+                        <p style="text-indent: 30px">show this help message and exit</p>
+  <p>--csv_data_path [default='.\']</p>
+                        <p style="text-indent: 30px">path to the csv file</p>
+  <p>--csv_data_name [default='Dota2MatchesData.csv']</p>
+                        <p style="text-indent: 30px">name of the csv file</p>
+  <p>--test_size [default=0.3]</p>
+                        <p style="text-indent: 30px">proportion of the dataset to include in the test split</p>
+  <p>--random_state [default=None]</p>
+                        <p style="text-indent: 30px">controls the shuffling applied to the data before
+                        applying the split between test and train</p>
+  <p>--heroes [default=True]</p>
+                        <p style="text-indent: 30px">true to include heroes in the dataset</p>
+  <p>--n_neighbors [default=5]</p>
+                        <p style="text-indent: 30px">number of neighbors to use for k-neighbors queries</p>
+  <p>--weights {uniform,distance} [default='distance']</p>
+                        <p style="text-indent: 30px">weight function used in prediction</p>
+  <p>--save_model_name [default=None]</p>
+                        <p style="text-indent: 30px">the archive name that saves the model if you wants it
+                        to be saved</p>
+  <p>--metrics [default=('confusion matrix', 'accuracy')]</p>
+                        <p style="text-indent: 30px">name of the metrics wanted</p>
+  <p>--drop_columns [{duration, start_time, region, radiant_gold_adv, radiant_xp_adv, dire_score, radiant_score}] [default=('duration', 'start_time', 'region')]</p>
+                        <p style="text-indent: 30px">name of the unwanted columns</p>
+  </div>
+</div>
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Random Forest Classifier
+```shell
+python .\RandomForestClassifier\train_classifier.py
+```
+<div style="margin: 20px 5%;">
+options:
+  <div style="margin: 10px 5%;">
+  <p>-h, --help</p>
+                        <p style="text-indent: 30px">show this help message and exit</p>
+  <p>--csv_data_path [default='.\']</p>
+                        <p style="text-indent: 30px">path to the csv file</p>
+  <p>--csv_data_name [default='Dota2MatchesData.csv']</p>
+                        <p style="text-indent: 30px">name of the csv file</p>
+  <p>--test_size [default=0.3]</p>
+                        <p style="text-indent: 30px">proportion of the dataset to include in the test split</p>
+  <p>--random_state [default=None]</p>
+                        <p style="text-indent: 30px">controls the shuffling applied to the data before
+                        applying the split between test and train</p>
+  <p>--heroes [default=True]</p>
+                        <p style="text-indent: 30px">true to include heroes in the dataset</p>
+  <p>--number_of_trees [default=100]</p>
+                        <p style="text-indent: 30px">the number of trees in the forest</p>
+  <p>--max_tree_depth [default=None]</p>
+                        <p style="text-indent: 30px">the maximum depth of the tree</p>
+  <p>--save_model_name [default=None]</p>
+                        <p style="text-indent: 30px">the archive name that saves the model if you wants it
+                        to be saved</p>
+  <p>--metrics [default=('confusion matrix', 'accuracy')]</p>
+                        <p style="text-indent: 30px">name of the metrics wanted</p>
+  <p>--drop_columns [{duration, start_time, region, radiant_gold_adv, radiant_xp_adv, dire_score, radiant_score}] [default=('duration', 'start_time', 'region')]</p>
+                        <p style="text-indent: 30px">name of the unwanted columns</p>
+  </div>
+</div>
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Support Vector Machine Classifier
+```shell
+python .\SuportVectorClassifier\train_classifier.py
+```
+<div style="margin: 20px 5%;">
+options:
+  <div style="margin: 10px 5%;">
+  <p>-h, --help</p>
+                        <p style="text-indent: 30px">show this help message and exit</p>
+  <p>--csv_data_path [default='.\']</p>
+                        <p style="text-indent: 30px">path to the csv file</p>
+  <p>--csv_data_name [default='Dota2MatchesData.csv']</p>
+                        <p style="text-indent: 30px">name of the csv file</p>
+  <p>--test_size [default=0.3]</p>
+                        <p style="text-indent: 30px">proportion of the dataset to include in the test split</p>
+  <p>--random_state [default=None]</p>
+                        <p style="text-indent: 30px">controls the shuffling applied to the data before applying the split</p>
+  <p>--heroes [default=True]</p>
+                        <p style="text-indent: 30px">true to include heroes in the dataset</p>
+  <p>--kernel {'linear', 'poly', 'rbf', 'sigmoid'} [default='rbf]</p>
+                        <p style="text-indent: 30px">specifies the kernel type to be used in the algorithm</p>
+  <p>--save_model_name [default=None]</p>
+                        <p style="text-indent: 30px">the archive name that saves the model if you wants it to be saved</p>
+  <p>--metrics [default=('confusion matrix', 'accuracy')]</p>
+                        <p style="text-indent: 30px">name of the metrics wanted</p>
+  <p>--drop_columns [{duration, start_time, region, radiant_gold_adv, radiant_xp_adv, dire_score, radiant_score}] [default=('duration', 'start_time', 'region')]</p>
+                        <p style="text-indent: 30px">name of the unwanted columns</p>
+  </div>
+</div>
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+___
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+#### Metrics
+Possible metrics:
+<div style="margin: 20px 5%;">
+    <ul style="text-indent:0%; margin-left: 3%; text-align: justify">
+        <li>accuracy</li>
+        <li>prevalence</li>
+        <li>balanced accuracy</li>
+        <li>f1 score</li>
+        <li>phi coefficient</li>
+        <li>matthews correlation coefficient</li>
+        <li>fowlkes–mallows index</li>
+        <li>informedness</li>
+        <li>bookmaker informedness</li>
+        <li>markedness</li>
+        <li>deltaP</li>
+        <li>diagnostic odds ratio</li>
+        <li>sensitivity</li>
+        <li>recall</li>
+        <li>hit rate</li>
+        <li>true positive rate</li>
+        <li>specificity</li>
+        <li>selectivity</li>
+        <li>true negative rate</li>
+        <li>precision</li>
+        <li>positive predictive value</li>
+        <li>negative predictive value</li>
+        <li>miss rate</li>
+        <li>false negative rate</li>
+        <li>fall-out</li>
+        <li>false positive rate</li>
+        <li>false discovery rate</li>
+        <li>false omission rate</li>
+        <li>positive likelihood ratio</li>
+        <li>negative likelihood ratio</li>
+        <li>prevalence threshold</li>
+        <li>threat score</li>
+        <li>critical success index</li>
+        <li>confusion matrix</li>
+    </ul>
+</div>
 
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
