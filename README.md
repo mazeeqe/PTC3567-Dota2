@@ -1,4 +1,4 @@
-# Predição do Resultado de Partidas de DOTA 2
+# Predicting the winner team of DOTA 2 matches
 ___
 
 This is a Data Science Project for a college class (<a href="https://uspdigital.usp.br/jupiterweb/obterDisciplina?nomdis=&sgldis=PTC3567">PTC3567 - Ciência dos Dados em Automação e Engenharia</a>).
@@ -125,12 +125,10 @@ options:
   </div>
 </div>
 
-___
-
 #### Metrics
 Possible metrics:
 <div style="margin: 20px 5%;">
-    <ul style="text-indent:0%; margin-left: 3%; text-align: justify">
+    <ul style="text-indent:0; margin-left: 3%; text-align: justify">
         <li>accuracy</li>
         <li>prevalence</li>
         <li>balanced accuracy</li>
