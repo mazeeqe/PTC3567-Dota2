@@ -12,8 +12,7 @@ path.append(parent)
 
 def load_csv_dataset(file_path: str = parent,
                      file_name: str = 'Dota2MatchesData.csv',
-                     drop_cols: Iterable[str] = ('duration', 'start_time', 'region', 'radiant_gold_adv',
-                                                 'radiant_xp_adv', 'dire_score', 'radiant_score'),
+                     drop_cols: Iterable[str] = ('duration', 'start_time', 'region'),
                      heroes: bool = True) -> pd.DataFrame:
     """
     Load the csv dataset file, drop the unwanted columns and scale some columns
