@@ -83,8 +83,7 @@ def main(csv_data_path: str = parent_path,
          kernel: str = 'rbf',
          save_model_name: str = None,
          metrics: Iterable[str] = ('confusion matrix', 'accuracy'),
-         drop_columns: Iterable[str] = ('duration', 'start_time', 'region', 'radiant_gold_adv', 'radiant_xp_adv',
-                                        'dire_score', 'radiant_score')) -> None:
+         drop_columns: Iterable[str] = ('duration', 'start_time', 'region')) -> None:
     """
     Main function that calls the other functions in order with the right parameters
 
