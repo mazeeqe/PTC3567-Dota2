@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 from math import sqrt
 from requests import get
-from typing import Dict, Optional, Iterable, Union
+from typing import Dict, Optional, Iterable, Union, Tuple
 
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
@@ -33,14 +33,15 @@ def get_heroes_name(url: str = "https://api.opendota.com/api/heroes") -> Dict[in
 heroes_names = get_heroes_name()
 
 
-def binary_classifier_metrics(tn: int, fp: int, fn: int, tp: int) -> Dict[str, str]:
+def binary_classifier_metrics(tn: int, fp: int, fn: int, tp: int) -> Union[Dict[str, Tuple[str, float]],
+                                                                           Dict[str, Tuple[str, Tuple[int]]]]:
     """
     Implementation of all binary metrics given at https://en.wikipedia.org/wiki/Evaluation_of_binary_classifiers
     :param tn: true negative
     :param fp: false positive
     :param fn: false negative
     :param tp: true positive
-    :return: dictionary with the name of the metric as key and a string with its value as value
+    :return: dictionary with the name of the metric as key and a tuple with a string and a float with its value as value
     """
     p = tp + fn
     n = fp + tn
@@ -54,40 +55,41 @@ def binary_classifier_metrics(tn: int, fp: int, fn: int, tp: int) -> Dict[str, s
     lr_plus = tpr / fpr
     lr_minus = fnr / tnr
     metrics = dict()
-    metrics['accuracy'] = f'\tAccuracy: {(tp + tn) / (tp + tn + fp + fn):.3%}'
-    metrics['prevalence'] = f'\tPrevalence: {p / (p + n):.3%}'
-    metrics['balanced accuracy'] = f'\tBalanced Accuracy: {(tpr + tnr) / 2:.3%}'
-    metrics['f1 score'] = f'\tF1 Score: {(2 * tp) / (2 * tp + fp + fn):.3%}'
-    metrics['phi coefficient'] = f'\t\u03C6: {mcc:.3%}'
-    metrics['matthews correlation coefficient'] = f'Matthews Correlation Coefficient: {mcc:.3%}'
-    metrics['fowlkes–mallows index'] = f'\tFowlkes–Mallows Index: {sqrt(ppv*tpr):.3%}'
-    metrics['informedness'] = f'\tInformedness: {tpr + tnr - 1:.3%}'
-    metrics['bookmaker informedness'] = f'\tBookmaker Informedness: {tpr + tnr - 1:.3%}'
-    metrics['markedness'] = f'\tMarkedness: {ppv + npv - 1:.3%}'
-    metrics['deltaP'] = f'\t\u0394P: {ppv + npv - 1:.3%}'
-    metrics['diagnostic odds ratio'] = f'\tDiagnostic Odds Ratio: {lr_plus / lr_minus:.3%}'
-    metrics['sensitivity'] = f'\tSensitivity: {tpr:.3%}'
-    metrics['recall'] = f'\tRecall: {tpr:.3%}'
-    metrics['hit rate'] = f'\tHit Rate: {tpr:.3%}'
-    metrics['true positive rate'] = f'\tTrue Positive Rate: {tpr:.3%}'
-    metrics['specificity'] = f'\tSpecificity: {tnr:.3%}'
-    metrics['selectivity'] = f'\tSelectivity: {tnr:.3%}'
-    metrics['true negative rate'] = f'\tTrue Negative Rate: {tnr:.3%}'
-    metrics['precision'] = f'\tPrecision: {ppv:.3%}'
-    metrics['positive predictive value'] = f'\tPositive Predictive Value: {ppv:.3%}'
-    metrics['negative predictive value'] = f'\tNegative Predictive Value: {npv:.3%}'
-    metrics['miss rate'] = f'\tMiss Rate: {fnr:.3%}'
-    metrics['false negative rate'] = f'\tFalse Negative Rate: {fnr:.3%}'
-    metrics['fall-out'] = f'\tFall-Out: {fpr:.3%}'
-    metrics['false positive rate'] = f'\tFalse Positive Rate: {fpr:.3%}'
-    metrics['false discovery rate'] = f'\tFalse Discovery Rate: {1 - ppv:.3%}'
-    metrics['false omission rate'] = f'\tFalse Omission Rate: {1 - npv:.3%}'
-    metrics['positive likelihood ratio'] = f'\tPositive Likelihood Ratio: {lr_plus:.3%}'
-    metrics['negative likelihood ratio'] = f'\tNegative Likelihood Ratio: {lr_minus:.3%}'
-    metrics['prevalence threshold '] = f'\tPrevalence Threshold : {sqrt(fpr) / (sqrt(tpr) + sqrt(fpr)):.3%}'
-    metrics['threat score'] = f'\tThreat Score: {tp / (tp + fn + fp):.3%}'
-    metrics['critical success index'] = f'\tCritical Success Index: {tp / (tp + fn + fp):.3%}'
-    metrics['confusion matrix'] = f'''
+    metrics['accuracy'] = (f'\tAccuracy: {(tp + tn) / (tp + tn + fp + fn):.3%}', (tp + tn) / (tp + tn + fp + fn))
+    metrics['prevalence'] = (f'\tPrevalence: {p / (p + n):.3%}', p / (p + n))
+    metrics['balanced accuracy'] = (f'\tBalanced Accuracy: {(tpr + tnr) / 2:.3%}', (tpr + tnr) / 2)
+    metrics['f1 score'] = (f'\tF1 Score: {(2 * tp) / (2 * tp + fp + fn):.3%}', (2 * tp) / (2 * tp + fp + fn))
+    metrics['phi coefficient'] = (f'\t\u03C6: {mcc:.3%}', mcc)
+    metrics['matthews correlation coefficient'] = (f'Matthews Correlation Coefficient: {mcc:.3%}', mcc)
+    metrics['fowlkes–mallows index'] = (f'\tFowlkes–Mallows Index: {sqrt(ppv*tpr):.3%}', sqrt(ppv*tpr))
+    metrics['informedness'] = (f'\tInformedness: {tpr + tnr - 1:.3%}', tpr + tnr - 1)
+    metrics['bookmaker informedness'] = (f'\tBookmaker Informedness: {tpr + tnr - 1:.3%}', tpr + tnr - 1)
+    metrics['markedness'] = (f'\tMarkedness: {ppv + npv - 1:.3%}', ppv + npv - 1)
+    metrics['deltaP'] = (f'\t\u0394P: {ppv + npv - 1:.3%}', ppv + npv - 1)
+    metrics['diagnostic odds ratio'] = (f'\tDiagnostic Odds Ratio: {lr_plus / lr_minus:.3%}', lr_plus / lr_minus)
+    metrics['sensitivity'] = (f'\tSensitivity: {tpr:.3%}', tpr)
+    metrics['recall'] = (f'\tRecall: {tpr:.3%}', tpr)
+    metrics['hit rate'] = (f'\tHit Rate: {tpr:.3%}', tpr)
+    metrics['true positive rate'] = (f'\tTrue Positive Rate: {tpr:.3%}', tpr)
+    metrics['specificity'] = (f'\tSpecificity: {tnr:.3%}', tnr)
+    metrics['selectivity'] = (f'\tSelectivity: {tnr:.3%}', tnr)
+    metrics['true negative rate'] = (f'\tTrue Negative Rate: {tnr:.3%}', tnr)
+    metrics['precision'] = (f'\tPrecision: {ppv:.3%}', ppv)
+    metrics['positive predictive value'] = (f'\tPositive Predictive Value: {ppv:.3%}', ppv)
+    metrics['negative predictive value'] = (f'\tNegative Predictive Value: {npv:.3%}', npv)
+    metrics['miss rate'] = (f'\tMiss Rate: {fnr:.3%}', fnr)
+    metrics['false negative rate'] = (f'\tFalse Negative Rate: {fnr:.3%}', fnr)
+    metrics['fall-out'] = (f'\tFall-Out: {fpr:.3%}', fpr)
+    metrics['false positive rate'] = (f'\tFalse Positive Rate: {fpr:.3%}', fpr)
+    metrics['false discovery rate'] = (f'\tFalse Discovery Rate: {1 - ppv:.3%}', 1 - ppv)
+    metrics['false omission rate'] = (f'\tFalse Omission Rate: {1 - npv:.3%}', 1 - npv)
+    metrics['positive likelihood ratio'] = (f'\tPositive Likelihood Ratio: {lr_plus:.3%}', lr_plus)
+    metrics['negative likelihood ratio'] = (f'\tNegative Likelihood Ratio: {lr_minus:.3%}', lr_minus)
+    metrics['prevalence threshold '] = (f'\tPrevalence Threshold : {sqrt(fpr) / (sqrt(tpr) + sqrt(fpr)):.3%}',
+                                        sqrt(fpr) / (sqrt(tpr) + sqrt(fpr)))
+    metrics['threat score'] = (f'\tThreat Score: {tp / (tp + fn + fp):.3%}', tp / (tp + fn + fp))
+    metrics['critical success index'] = (f'\tCritical Success Index: {tp / (tp + fn + fp):.3%}', tp / (tp + fn + fp))
+    metrics['confusion matrix'] = (f'''
                               ┌────────────────────┬────────────────────┐
                               │ Predicted Radiant  │   Predicted Dire   │
             ┌─────────────────┼────────────────────┼────────────────────┤
@@ -95,7 +97,7 @@ def binary_classifier_metrics(tn: int, fp: int, fn: int, tp: int) -> Dict[str, s
             ├─────────────────┼────────────────────┼────────────────────┤
             │     Dire Won    │ {fp:^18_} │ {tn:^18_} │
             └─────────────────┴────────────────────┴────────────────────┘
-    '''.replace('_', ' ')
+    '''.replace('_', ' '), (tn, fp, fn, tp))
 
     return metrics
 

@@ -7,7 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import confusion_matrix
 from sys import path
-from typing import Tuple, Iterable, Optional
+from typing import Tuple, Iterable, Optional, Dict, Union
 
 # region to get and append the parent directory path
 current_path = dirname(realpath(__file__))
@@ -61,7 +61,8 @@ def train(x_train: np.ndarray, y_train: np.ndarray, number_trees: Optional[int] 
 
 
 def measure_metrics(classifier: RandomForestClassifier, x_test: np.ndarray, y_test: np.ndarray,
-                    metrics_to_use: Iterable[str] = ('confusion matrix', 'accuracy')) -> None:
+                    metrics_to_use: Iterable[str] = ('confusion matrix', 'accuracy')) -> Union[Dict[str, float],
+                                                                                               Dict[str, Tuple[int]]]:
     """
     Use de classifier to predict the output test from the test input and print the wanted metrics
 
@@ -69,12 +70,15 @@ def measure_metrics(classifier: RandomForestClassifier, x_test: np.ndarray, y_te
     :param x_test: test input
     :param y_test: target outputs for test input data
     :param metrics_to_use: name of the metrics wanted
+    :return: a dictionary with the calculated metrics
     """
     y_pred = classifier.predict(x_test)
 
     metrics = binary_classifier_metrics(*confusion_matrix(y_test, y_pred).ravel())
     for metric in metrics_to_use:
-        print(metrics[metric])
+        print(metrics[metric][0])
+
+    return {m: metrics[m][1] for m in metrics}
 
 
 def main(csv_data_path: str = parent_path,
@@ -86,7 +90,8 @@ def main(csv_data_path: str = parent_path,
          max_tree_depth: int = None,
          save_model_name: str = None,
          metrics: Iterable[str] = ('confusion matrix', 'accuracy', 'precision', 'recall', 'f1 score'),
-         drop_columns: Iterable[str] = ('duration', 'start_time', 'region')) -> None:
+         drop_columns: Iterable[str] = ('duration', 'start_time', 'region')) -> Union[Dict[str, float],
+                                                                                Dict[str, Tuple[int]]]:
     """
     Main function that calls the other functions in order with the right parameters
 
@@ -100,14 +105,15 @@ def main(csv_data_path: str = parent_path,
     :param number_of_trees: the number of trees in the forest
     :param max_tree_depth: the maximum depth of the tree
     :param save_model_name: the archive name that saves the model
-    :param metrics: name of the metrics wanted
+    :param metrics: name of the metrics wanted to be printed
     :param drop_columns: name of the unwanted columns
+    :return: a dictionary with the calculated metrics
     """
     df = load_csv_dataset(csv_data_path, csv_data_name, drop_columns, heroes)
     x_train, x_test, y_train, y_test = split_dataset(df, test_size, random_state)
     clf = train(x_train, y_train, number_of_trees, max_tree_depth,
                 random_state, save_model_name)
-    measure_metrics(clf, x_test, y_test, metrics)
+    return measure_metrics(clf, x_test, y_test, metrics)
 
 
 if __name__ == '__main__':
@@ -140,4 +146,4 @@ if __name__ == '__main__':
                         help='name of the unwanted columns')
     args = parser.parse_args()
 
-    main(**vars(args))
+    metrics = main(**vars(args))
