@@ -4,6 +4,8 @@ ___
 This is a Data Science Project for a college class (<a href="https://uspdigital.usp.br/jupiterweb/obterDisciplina?nomdis=&sgldis=PTC3567">PTC3567 - Ciência dos Dados em Automação e Engenharia</a>).
 
 ## Description
+This project aims to predict the winner of a Dota 2 match based on features selected by the group. We've used 3 different algorthm models: K-Nearest Neighbor Classifier, Random Forest Classifier and Support Vector Classifier
+
 
 ## Setting Up
 This project uses <a href="https://www.python.org/">Python 3</a>.
