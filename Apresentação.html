@@ -9937,7 +9937,11 @@ span.bp3-popover-target{
   fill: #fff;
 }
 
-
+/**
+ * TODO: come up with non css-hack solution for showing the busy icon on top
+ *  of the close icon
+ * CSS for complex behavior of close icon of tabs in the sidebar tab manager
+ */
 #tab-manager
   .lm-TabBar-tab.jp-mod-dirty
   > .lm-TabBar-tabCloseIcon
@@ -9961,6 +9965,11 @@ span.bp3-popover-target{
   fill: #fff;
 }
 
+/**
+* TODO: come up with non css-hack solution for showing the busy icon on top
+*  of the close icon
+* CSS for complex behavior of close icon of tabs in the main area tabbar
+*/
 .lm-DockPanel-tabBar
   .lm-TabBar-tab.lm-mod-closable.jp-mod-dirty
   > .lm-TabBar-tabCloseIcon
@@ -15323,7 +15332,7 @@ Name: region, dtype: int64</pre>
 
 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr">
-<pre>C:\Users\vinic\AppData\Local\Temp\ipykernel_16688\4120728836.py:2: FutureWarning: iteritems is deprecated and will be removed in a future version. Use .items instead.
+<pre>C:\Users\vinic\AppData\Local\Temp\ipykernel_6524\4120728836.py:2: FutureWarning: iteritems is deprecated and will be removed in a future version. Use .items instead.
   for key, value in region_df.iteritems():
 </pre>
 </div>
@@ -15765,8 +15774,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-                   <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+                       <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -15827,8 +15836,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-                   <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+                       <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -15889,8 +15898,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-                   <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+                       <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -15951,8 +15960,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">max_tree_depth</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-                   <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">max_tree_depth</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+                       <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16013,8 +16022,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">max_tree_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-                   <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">max_tree_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+                       <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16078,10 +16087,10 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-                   <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">),</span>
-                   <span class="n">drop_columns</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;duration&#39;</span><span class="p">,</span> <span class="s1">&#39;start_time&#39;</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_gold_adv&#39;</span><span class="p">,</span><span class="s1">&#39;radiant_xp_adv&#39;</span><span class="p">,</span> 
-                                 <span class="s1">&#39;dire_score&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+                       <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">),</span>
+                       <span class="n">drop_columns</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;duration&#39;</span><span class="p">,</span> <span class="s1">&#39;start_time&#39;</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_gold_adv&#39;</span><span class="p">,</span><span class="s1">&#39;radiant_xp_adv&#39;</span><span class="p">,</span> 
+                                     <span class="s1">&#39;dire_score&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16145,8 +16154,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-                   <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">random_forest_main</span><span class="p">(</span><span class="n">number_of_trees</span><span class="o">=</span><span class="mi">220</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                       <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16457,8 +16466,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16519,8 +16528,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">75</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">75</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16581,8 +16590,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">114</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">114</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16643,8 +16652,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">191</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">191</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16705,8 +16714,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">249</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">249</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16770,9 +16779,10 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">),</span>
-         <span class="n">drop_columns</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;duration&#39;</span><span class="p">,</span> <span class="s1">&#39;start_time&#39;</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_gold_adv&#39;</span><span class="p">,</span><span class="s1">&#39;radiant_xp_adv&#39;</span><span class="p">,</span> <span class="s1">&#39;dire_score&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">),</span>
+             <span class="n">drop_columns</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;duration&#39;</span><span class="p">,</span> <span class="s1">&#39;start_time&#39;</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_gold_adv&#39;</span><span class="p">,</span><span class="s1">&#39;radiant_xp_adv&#39;</span><span class="p">,</span>
+                           <span class="s1">&#39;dire_score&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -16836,8 +16846,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">knn_main</span><span class="p">(</span><span class="n">n_neighbors</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -17119,8 +17129,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -17181,8 +17191,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;poly&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;poly&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -17243,8 +17253,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;rbf&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;rbf&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -17305,8 +17315,8 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[32]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;sigmoid&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;sigmoid&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -17370,9 +17380,10 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;rbf&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">),</span>
-         <span class="n">drop_columns</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;duration&#39;</span><span class="p">,</span> <span class="s1">&#39;start_time&#39;</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_gold_adv&#39;</span><span class="p">,</span><span class="s1">&#39;radiant_xp_adv&#39;</span><span class="p">,</span> <span class="s1">&#39;dire_score&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;sigmoid&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">),</span>
+             <span class="n">drop_columns</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;duration&#39;</span><span class="p">,</span> <span class="s1">&#39;start_time&#39;</span><span class="p">,</span> <span class="s1">&#39;region&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_gold_adv&#39;</span><span class="p">,</span><span class="s1">&#39;radiant_xp_adv&#39;</span><span class="p">,</span>
+                           <span class="s1">&#39;dire_score&#39;</span><span class="p">,</span> <span class="s1">&#39;radiant_score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
@@ -17396,15 +17407,15 @@ class="
                               ┌────────────────────┬────────────────────┐
                               │ Predicted Radiant  │   Predicted Dire   │
             ┌─────────────────┼────────────────────┼────────────────────┤
-            │   Radiant Won   │        384         │        358         │
+            │   Radiant Won   │        369         │        373         │
             ├─────────────────┼────────────────────┼────────────────────┤
-            │     Dire Won    │        306         │        452         │
+            │     Dire Won    │        297         │        461         │
             └─────────────────┴────────────────────┴────────────────────┘
     
-	Accuracy: 55.733%
-	Precision: 55.652%
-	Recall: 51.752%
-	F1 Score: 53.631%
+	Accuracy: 55.333%
+	Precision: 55.405%
+	Recall: 49.730%
+	F1 Score: 52.415%
 </pre>
 </div>
 </div>
@@ -17436,8 +17447,173 @@ class="
 <div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[34]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
      <div class="CodeMirror cm-s-jupyter">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;rbf&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-         <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;sigmoid&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+</pre></div>
+
+     </div>
+</div>
+</div>
+</div>
+
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+
+
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+    
+    <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+
+
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
+<pre>
+                              ┌────────────────────┬────────────────────┐
+                              │ Predicted Radiant  │   Predicted Dire   │
+            ┌─────────────────┼────────────────────┼────────────────────┤
+            │   Radiant Won   │         42         │        700         │
+            ├─────────────────┼────────────────────┼────────────────────┤
+            │     Dire Won    │        105         │        653         │
+            └─────────────────┴────────────────────┴────────────────────┘
+    
+	Accuracy: 46.333%
+	Precision: 28.571%
+	Recall: 5.660%
+	F1 Score: 9.449%
+</pre>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput " data-mime-type="text/markdown">
+<div style="text-align: justify; text-indent: 10%; margin-left: 10%; margin-right: 10%; margin-top: 24px;">
+    <p>Como pode-se ver, o modelo não conseguiu prever bem o ganhador das partidas usando somente os dados de '<i>xp</i>' e '<i>gold</i>'.</p>
+    <p>Já que esse algoritmo, o SVC, é bastante sensível quantto aos tipos de kenel utilizados, vamos treiná-lo com os tipos '<i>linear</i>', '<i>poly</i>' e '<i>rbf</i>':</p>
+</div>
+
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell   ">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[35]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+     <div class="CodeMirror cm-s-jupyter">
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;linear&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+</pre></div>
+
+     </div>
+</div>
+</div>
+</div>
+
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+
+
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+    
+    <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+
+
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
+<pre>
+                              ┌────────────────────┬────────────────────┐
+                              │ Predicted Radiant  │   Predicted Dire   │
+            ┌─────────────────┼────────────────────┼────────────────────┤
+            │   Radiant Won   │        717         │         25         │
+            ├─────────────────┼────────────────────┼────────────────────┤
+            │     Dire Won    │         22         │        736         │
+            └─────────────────┴────────────────────┴────────────────────┘
+    
+	Accuracy: 96.867%
+	Precision: 97.023%
+	Recall: 96.631%
+	F1 Score: 96.826%
+</pre>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell   ">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[36]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+     <div class="CodeMirror cm-s-jupyter">
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;poly&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
+</pre></div>
+
+     </div>
+</div>
+</div>
+</div>
+
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+
+
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+    
+    <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+
+
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
+<pre>
+                              ┌────────────────────┬────────────────────┐
+                              │ Predicted Radiant  │   Predicted Dire   │
+            ┌─────────────────┼────────────────────┼────────────────────┤
+            │   Radiant Won   │        715         │         27         │
+            ├─────────────────┼────────────────────┼────────────────────┤
+            │     Dire Won    │         20         │        738         │
+            └─────────────────┴────────────────────┴────────────────────┘
+    
+	Accuracy: 96.867%
+	Precision: 97.279%
+	Recall: 96.361%
+	F1 Score: 96.818%
+</pre>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell   ">
+<div class="jp-Cell-inputWrapper">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In&nbsp;[37]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+     <div class="CodeMirror cm-s-jupyter">
+<div class=" highlight hl-ipython3"><pre><span></span><span class="n">_</span> <span class="o">=</span> <span class="n">svc_main</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="s1">&#39;rbf&#39;</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">heroes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+             <span class="n">metrics</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;confusion matrix&#39;</span><span class="p">,</span> <span class="s1">&#39;accuracy&#39;</span><span class="p">,</span> <span class="s1">&#39;precision&#39;</span><span class="p">,</span> <span class="s1">&#39;recall&#39;</span><span class="p">,</span> <span class="s1">&#39;f1 score&#39;</span><span class="p">))</span>
 </pre></div>
 
      </div>
